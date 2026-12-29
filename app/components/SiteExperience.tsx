@@ -7,9 +7,7 @@ import {
   ExternalLink,
   Heart,
   Menu,
-  MessageCircle,
   Play,
-  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -83,27 +81,27 @@ const ministryCards = [
 
 const schools = [
   {
-    number: "01",
+    number: "6 MESES",
     title: "Curso de Maturidade",
-    format: "Fundamentos bíblicos + vida prática",
-    text: "Uma jornada de desenvolvimento pessoal e maturidade espiritual.",
-    detail: "Espírito, Alma e Corpo · Deus Residente · Caráter de Cristo · Ser e Fazer Discípulos",
+    format: "6 MESES",
+    text: "Conheça os fundamentos da fé cristã e aprenda a viver o que a Bíblia ensina no dia a dia.",
+    detail: "Aulas presenciais toda segunda-feira.",
     href: SITE_LINKS.schools.maturity,
   },
   {
-    number: "02",
-    title: "EBM",
-    format: "Híbrido · presencial e online",
-    text: "Ensino sistemático das Escrituras e prática da vida cristã e da Igreja, desde 2020.",
-    detail: "Escola Bíblica Mananciais",
+    number: "FORMATO HÍBRIDO",
+    title: "Escola Bíblica Ministerial",
+    format: "FORMATO HÍBRIDO",
+    text: "Aprofunde sua fé pelo estudo das Escrituras e descubra como aplicar o que aprende à vida e ao ministério.",
+    detail: "Por mês, duas terças e um aulão de sábado presenciais, além das aulas na plataforma.",
     href: SITE_LINKS.schools.ebm,
   },
   {
-    number: "03",
+    number: "1 ANO",
     title: "Turma Especial",
-    format: "Seminário integral · 1 ano",
-    text: "Formação de discípulos que fazem da vontade de Deus uma prioridade.",
-    detail: "Conhecimento bíblico aplicado à vida, à igreja e à sociedade",
+    format: "1 ANO",
+    text: "Viva um ano de estudo bíblico, discipulado e transformação de caráter em um seminário presencial, intensivo e em tempo integral.",
+    detail: "Os alunos moram no sítio da igreja e têm aulas com os pastores da Mananciais.",
     href: SITE_LINKS.schools.specialClass,
   },
 ] as const;
@@ -165,6 +163,9 @@ function MediaPlaceholder({
   dark?: boolean;
   className?: string;
 }) {
+  if (/\.(jpg|png|webp)$/i.test(src)) {
+    return <div className={`media-placeholder media-photo ${className}`}><img src={src} alt={label} loading="lazy" /></div>;
+  }
   return (
     <div className={`media-placeholder ${dark ? "dark" : ""} ${className}`} role="img" aria-label={label}>
       <div className="media-grid" />
@@ -240,22 +241,6 @@ function Header() {
   );
 }
 
-function FloatingConnectButton() {
-  return (
-    <motion.a
-      className="floating-connect"
-      href={SITE_LINKS.connect}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Quero me conectar a um facilitador"
-    >
-      <MessageCircle size={19} />
-      <span>Quero me conectar <em>a um facilitador</em></span>
-      <ArrowRight size={17} />
-    </motion.a>
-  );
-}
-
 function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -269,7 +254,6 @@ function HeroSection() {
           <video autoPlay muted loop playsInline preload="metadata" poster={MEDIA.heroPoster} aria-label="Cenas da Igreja Mananciais">
             <source src={MEDIA.heroVideo} type="video/mp4" />
           </video>
-          <MediaPlaceholder src={MEDIA.heroVideo} label="VÍDEO PRINCIPAL · substitua este arquivo" dark />
         </div>
         <div className="hero-overlay" />
         <motion.div className="hero-copy" style={{ y: titleY }}>
@@ -374,6 +358,11 @@ function NetworksSection() {
     ["/images/redes-02.jpg", "Cuidado"],
     ["/images/redes-03.jpg", "Discipulado"],
     ["/images/redes-04.jpg", "Conexão"],
+    ["/images/redes-05.jpg", "Família"],
+    ["/images/redes-06.jpg", "Encontros"],
+    ["/images/redes-07.jpg", "Comunhão"],
+    ["/images/redes-08.jpg", "Cuidado"],
+    ["/images/redes-09.jpg", "Conexão"],
   ] as const;
 
   useEffect(() => {
@@ -449,7 +438,7 @@ function ProgramsSection() {
   return (
     <div id="programacoes">
       <section className="press-power section-pad">
-        <MediaPlaceholder src={MEDIA.pressPower} label="VÍDEO / FOTO · PRESS POWER" dark className="press-background" />
+        <video className="press-background" autoPlay muted loop playsInline preload="metadata" aria-label="Imagens do Press Power" src={MEDIA.pressPowerVideo} />
         <div className="press-overlay" />
         <div className="press-copy">
           <Reveal><p className="eyebrow light">Nosso culto profético</p></Reveal>
@@ -487,14 +476,13 @@ function SchoolsSection() {
       <div className="school-list">
         {schools.map((school) => (
           <article className="school-card" key={school.number}>
-            <span className="school-number">{school.number}</span>
             <div>
-              <p className="eyebrow">{school.format}</p>
+              <sup className="eyebrow">{school.format}</sup>
               <h3>{school.title}</h3>
               <p>{school.text}</p>
-              <small>{school.detail}</small>
+              <small><em>{school.detail}</em></small>
             </div>
-            <a href={school.href} aria-label={`Saiba mais sobre ${school.title}`}>Saiba mais <ArrowRight /></a>
+            <a href={school.href} target="_blank" rel="noreferrer" aria-label={`Saiba mais sobre ${school.title}`}>Saiba mais <ArrowRight /></a>
           </article>
         ))}
       </div>
@@ -507,9 +495,7 @@ function OnlineSection() {
     <section className="online section-pad" id="online">
       <div className="phone-mockup">
         <div className="phone-camera" />
-        <MediaPlaceholder src="/videos/transmissao-online.mp4" label="TRANSMISSÃO ONLINE" dark />
-        <span className="live-pill"><i /> AO VIVO</span>
-        <button aria-label="Reproduzir transmissão"><Play fill="currentColor" /></button>
+        <video className="channel-preview" src="/videos/canal-mananciais.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Prévia ilustrativa do canal da Igreja Mananciais" />
       </div>
       <div className="online-copy">
         <p className="eyebrow light">Mananciais Online</p>
@@ -556,7 +542,7 @@ function DocumentarySection() {
           <iframe src={SITE_LINKS.documentary} title="Mini documentário da Igreja Mananciais" allow="autoplay; encrypted-media" allowFullScreen />
         ) : (
           <>
-            <MediaPlaceholder src="/images/documentario-capa.jpg" label="CAPA DO MINI DOCUMENTÁRIO" dark />
+            <MediaPlaceholder src="/images/mensagens.jpg" label="Mensagens da Igreja Mananciais" dark />
             <button onClick={() => setPlaying(true)} aria-label="Assistir à nossa história"><Play fill="currentColor" /></button>
             <span>Assista à nossa história</span>
           </>
@@ -588,12 +574,11 @@ function SocialSection() {
 function FinalCTA() {
   return (
     <section className="final-cta section-pad" id="conecte-se">
-      <Sparkles className="cta-spark" />
+      <img className="cta-spark" src="/images/logo-m-preta.png" alt="" />
       <p className="eyebrow">Próximos passos</p>
       <h2>Você não precisa<br />caminhar <em>sozinho.</em></h2>
       <p>Queremos conhecer você, ouvir sua história e ajudar nos seus próximos passos.</p>
       <div className="button-row">
-        <a className="button button-dark" href={SITE_LINKS.connect} target="_blank" rel="noreferrer"><MessageCircle /> Quero me conectar</a>
         <a className="button button-outline-dark" href="/igrejas">Nossas Igrejas <ArrowRight /></a>
       </div>
     </section>
@@ -632,7 +617,6 @@ export function SiteExperience() {
         <FinalCTA />
       </main>
       <Footer />
-      <FloatingConnectButton />
     </>
   );
 }

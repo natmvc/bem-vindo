@@ -2,14 +2,14 @@ export const SITE_LINKS = {
   connect: "https://wa.me/5500000000000?text=Ol%C3%A1%2C%20quero%20me%20conectar%20%C3%A0%20Igreja%20Mananciais",
   networks: "https://wa.me/5500000000000?text=Ol%C3%A1%2C%20quero%20conhecer%20uma%20rede",
   instagram: "/instagram",
-  youtube: "https://youtube.com/@SEU_CANAL",
+  youtube: "https://www.youtube.com/@igrejamananciais",
   maps: "/igrejas",
-  mamaAline: "#LINK_MAMA_ALINE",
+  mamaAline: "https://www.youtube.com/MamaAline",
   documentary: "YOUTUBE_DOCUMENTARY_URL",
   schools: {
-    maturity: "#LINK_CURSO_MATURIDADE",
-    ebm: "#LINK_EBM",
-    specialClass: "#LINK_TURMA_ESPECIAL",
+    maturity: "https://cursodematuridade.com.br",
+    ebm: "https://www.ebmananciais.com.br/",
+    specialClass: "https://igrejamananciais.com.br/turmaespecial",
   },
 } as const;
 
@@ -26,7 +26,7 @@ export const SITE_DETAILS = {
 
 export const MEDIA = {
   heroVideo: "/videos/hero-igreja.mp4",
-  heroPoster: "/images/hero-fallback.jpg",
+  heroPoster: "/images/encontros.jpg",
   pastors: "/images/pastores.jpg",
   kids: "/images/kids.jpg",
   seeds: "/images/seeds.jpg",
@@ -34,6 +34,7 @@ export const MEDIA = {
   youngAdults: "/images/jovens.jpg",
   networks: "/images/redes.jpg",
   pressPower: "/images/press-power.jpg",
+  pressPowerVideo: "/videos/press-power.mp4",
   prayerRoom: "/images/sala-oracao.jpg",
   ministriesVideo: "/videos/ministerios.mp4",
 } as const;
