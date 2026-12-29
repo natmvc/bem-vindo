@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     description: "Saiba mais e conecte-se",
     type: "website",
     locale: "pt_BR",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Bem vindo à Igreja Mananciais" }],
+    images: [{ url: "/compartilhar-mananciais.png", width: 1920, height: 1080, alt: "Bem-vindo à Igreja Mananciais" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Bem vindo à Igreja Mananciais",
     description: "Saiba mais e conecte-se",
-    images: ["/og.png"],
+    images: ["/compartilhar-mananciais.png"],
   },
 };
 
