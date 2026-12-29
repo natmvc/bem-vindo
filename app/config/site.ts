@@ -25,7 +25,7 @@ export const SITE_DETAILS = {
 } as const;
 
 export const MEDIA = {
-  heroVideo: "/videos/hero-igreja.mp4",
+  heroVideo: "/videos/hero-editado.mp4",
   heroPoster: "/images/encontros.jpg",
   pastors: "/images/pastores.jpg",
   kids: "/images/kids.jpg",

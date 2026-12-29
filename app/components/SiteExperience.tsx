@@ -565,7 +565,9 @@ function SocialSection() {
         <a href={SITE_LINKS.youtube} target="_blank" rel="noreferrer"><CirclePlay /><span>YouTube</span><ArrowRight /></a>
       </div>
       <div className="social-strip" aria-label="Espaço para publicações recentes">
-        {["ENCONTROS", "MENSAGENS", "FAMÍLIA"].map((label) => <span key={label}>{label}</span>)}
+        {[["Encontros", "encontros"], ["Mensagens", "mensagens"], ["Família", "familia"]].map(([label, image]) => (
+          <figure key={image}><img src={`/images/${image}.jpg`} alt="" loading="lazy" /><figcaption>{label}</figcaption></figure>
+        ))}
       </div>
     </section>
   );
@@ -574,7 +576,7 @@ function SocialSection() {
 function FinalCTA() {
   return (
     <section className="final-cta section-pad" id="conecte-se">
-      <img className="cta-spark" src="/images/logo-m-preta.png" alt="" />
+      <img className="cta-spark" src="/images/logo-m-branca.png" alt="" />
       <p className="eyebrow">Próximos passos</p>
       <h2>Você não precisa<br />caminhar <em>sozinho.</em></h2>
       <p>Queremos conhecer você, ouvir sua história e ajudar nos seus próximos passos.</p>
