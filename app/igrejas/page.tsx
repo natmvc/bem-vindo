@@ -24,12 +24,11 @@ export default function ChurchesPage() {
         <p className="eyebrow">Há um lugar para você</p>
         <h1>Nossas <em>igrejas.</em></h1>
         <p>Escolha uma de nossas igrejas para ver o endereço e as programações. Será um prazer receber você.</p>
-        <a className="directory-main-cta" href="#unidades">Ver endereços e horários <ArrowDown size={16} /></a>
+        <div className="directory-actions">
+          <a className="directory-main-cta directory-main-cta-primary" href="#unidades">Ver endereços e horários <ArrowDown size={16} /></a>
+          <Link className="directory-main-cta" href="/sala-de-oracao">Ver horários da Sala de Oração <ArrowDown size={16} /></Link>
+        </div>
       </section>
-
-      <div className="prayer-directory-link">
-        <Link className="directory-main-cta" href="/sala-de-oracao">Ver horários da Sala de Oração <ArrowDown size={16} /></Link>
-      </div>
 
       <ChurchDirectory />
 

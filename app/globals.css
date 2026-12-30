@@ -222,7 +222,16 @@ footer p, footer a { margin: 0; font-size: 12px; line-height: 1.5; color: rgba(2
 .directory-intro h1 em, .instagram-content h1 em { color: var(--blue); font-style: italic; font-weight: 400; }
 .directory-intro > p:not(.eyebrow) { max-width: 560px; margin-bottom: 28px; font-size: clamp(18px, 2.4vw, 26px); line-height: 1.45; color: rgba(255,255,255,.68); }
 .directory-main-cta { display: inline-flex; align-items: center; gap: 10px; padding: 13px 17px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; font-size: 12px; }
-.prayer-directory-link { margin: 0 max(22px, calc((100vw - 1320px) / 2)) 36px; }
+.directory-actions { display: flex; align-items: stretch; gap: 10px; }
+.directory-actions .directory-main-cta { justify-content: center; line-height: 1.3; }
+.directory-actions .directory-main-cta svg { flex-shrink: 0; }
+.directory-main-cta-primary { color: var(--ink); background: white; border-color: white; }
+.directory-actions .directory-main-cta:hover { border-color: white; }
+@media (max-width: 480px) {
+  .directory-actions { gap: 8px; }
+  .directory-actions .directory-main-cta { flex: 1 1 0; min-width: 0; gap: 5px; padding: 11px 9px; font-size: 11px; }
+  .directory-actions .directory-main-cta svg { width: 13px; }
+}
 .church-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 20px max(22px, calc((100vw - 1320px) / 2)) 100px; }
 .church-search, .church-empty { margin: 0 max(22px, calc((100vw - 1320px) / 2)); }
 .church-search { max-width: 580px; }
