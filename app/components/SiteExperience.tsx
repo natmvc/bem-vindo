@@ -495,7 +495,7 @@ function OnlineSection() {
     <section className="online section-pad" id="online">
       <div className="phone-mockup">
         <div className="phone-camera" />
-        <video className="channel-preview" src="/videos/canal-mananciais.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Prévia ilustrativa do canal da Igreja Mananciais" />
+        <video className="channel-preview" src="/videos/canal-mananciais-mobile.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Navegação no canal da Igreja Mananciais no YouTube" />
       </div>
       <div className="online-copy">
         <p className="eyebrow light">Mananciais Online</p>

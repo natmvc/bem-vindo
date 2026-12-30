@@ -159,6 +159,7 @@ h2 em { color: var(--blue); font-family: "Helvetica Neue", Helvetica, Arial, san
 .online { min-height: 105vh; display: grid; grid-template-columns: .8fr 1.2fr; gap: 10vw; align-items: center; color: white; background: var(--ink); }
 .phone-mockup { position: relative; width: min(370px, 85vw); aspect-ratio: 9/18.2; justify-self: center; padding: 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 52px; box-shadow: 0 45px 90px rgba(0,0,0,.45), 0 0 0 6px #162a36; transform: rotate(-4deg); }
 .phone-mockup .media-placeholder { height: 100%; border-radius: 40px; }
+.channel-preview { position: absolute; inset: 12px; display: block; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: cover; object-position: center; border-radius: 40px; background: #101010; }
 .phone-camera { position: absolute; z-index: 3; top: 22px; left: 50%; width: 90px; height: 22px; border-radius: 999px; background: var(--ink); transform: translateX(-50%); }
 .live-pill { position: absolute; z-index: 3; top: 62px; left: 28px; padding: 7px 10px; border-radius: 999px; background: #ca3f3f; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
 .live-pill i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: white; }
