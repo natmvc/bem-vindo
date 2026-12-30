@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowUpRight, Clock3, MapPin } from "lucide-react";
+import { ArrowDown, ArrowLeft } from "lucide-react";
 import { churches } from "../config/churches";
+import ChurchDirectory from "./ChurchDirectory";
 
 export const metadata: Metadata = {
   title: "Nossas Igrejas | Igreja Mananciais",
@@ -37,32 +38,7 @@ export default function ChurchesPage() {
         <a className="directory-main-cta" href="#unidades">Ver todas as igrejas <ArrowDown size={16} /></a>
       </section>
 
-      <section className="church-directory" id="unidades" aria-label="Endereços e programações das igrejas">
-        {churches.map((church) => (
-          <article className={`church-card${"featured" in church && church.featured ? " featured" : ""}`} key={church.name}>
-            <div className="church-card-heading">
-              <span className="church-pin"><MapPin size={17} /></span>
-              <div>
-                <p className="eyebrow">Igreja Mananciais</p>
-                <h2>{church.name}</h2>
-              </div>
-            </div>
-            <p className="church-address">{church.address}</p>
-            <div className="church-schedule">
-              <p><Clock3 size={16} /> Programações</p>
-              <ul>{church.schedule.map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
-            <a
-              className="church-map-link"
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(church.address)}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Abrir no mapa <ArrowUpRight size={16} />
-            </a>
-          </article>
-        ))}
-      </section>
+      <ChurchDirectory />
 
       <footer className="directory-footer">
         <p>Os horários podem ser atualizados. Consulte a unidade antes de sua visita.</p>

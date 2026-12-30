@@ -560,7 +560,7 @@ function SocialSection() {
         <p>Acompanhe nossas programações, mensagens e tudo o que acontece na Igreja Mananciais.</p>
       </div>
       <div className="social-links">
-        <a href={SITE_LINKS.instagram}><ExternalLink /><span>Instagram</span><ArrowRight /></a>
+        <a href={SITE_LINKS.instagram} target="_blank" rel="noopener noreferrer"><ExternalLink /><span>Instagram</span><ArrowRight /></a>
         <a href={SITE_LINKS.youtube} target="_blank" rel="noreferrer"><CirclePlay /><span>YouTube</span><ArrowRight /></a>
       </div>
       <div className="social-strip" aria-label="Espaço para publicações recentes">
