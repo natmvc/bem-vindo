@@ -5,7 +5,7 @@ export const SITE_LINKS = {
   youtube: "https://www.youtube.com/@igrejamananciais",
   maps: "/igrejas",
   mamaAline: "https://www.youtube.com/MamaAline",
-  documentary: "YOUTUBE_DOCUMENTARY_URL",
+  documentary: "https://pub-535c3f6bf53d4e9d90a4ae0d606b2705.r2.dev/documentario-mananciais-ate-300mb.mp4",
   schools: {
     maturity: "https://cursodematuridade.com.br",
     ebm: "https://www.ebmananciais.com.br/",

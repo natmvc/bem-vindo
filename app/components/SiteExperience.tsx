@@ -543,8 +543,8 @@ function DocumentarySection() {
         <p>Conheça um pouco da trajetória da Igreja Mananciais e de tudo o que Deus tem construído ao longo dos anos.</p>
       </div>
       <div className="documentary-player">
-        {playing && SITE_LINKS.documentary !== "YOUTUBE_DOCUMENTARY_URL" ? (
-          <iframe src={SITE_LINKS.documentary} title="Mini documentário da Igreja Mananciais" allow="autoplay; encrypted-media" allowFullScreen />
+        {playing ? (
+          <video src={SITE_LINKS.documentary} controls autoPlay playsInline preload="none" aria-label="Documentário da Igreja Mananciais" />
         ) : (
           <>
             <MediaPlaceholder src="/images/mensagens.jpg" label="Mensagens da Igreja Mananciais" dark />
