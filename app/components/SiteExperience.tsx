@@ -547,7 +547,11 @@ function DocumentarySection() {
           <video src={SITE_LINKS.documentary} controls autoPlay playsInline preload="none" aria-label="Documentário da Igreja Mananciais" />
         ) : (
           <>
-            <MediaPlaceholder src="/images/mensagens.jpg" label="Mensagens da Igreja Mananciais" dark />
+            <div className="documentary-cover" aria-hidden="true">
+              <span>Mananciais · Documentário</span>
+              <strong>Nossa <em>história.</em></strong>
+              <span>20 anos</span>
+            </div>
             <button onClick={() => setPlaying(true)} aria-label="Assistir à nossa história"><Play fill="currentColor" /></button>
             <span>Assista à nossa história</span>
           </>
