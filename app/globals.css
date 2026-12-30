@@ -171,6 +171,7 @@ h2 em { color: var(--blue); font-family: "Helvetica Neue", Helvetica, Arial, san
 .mama { min-height: 100vh; display: grid; grid-template-columns: .9fr 1.1fr; gap: 9vw; align-items: center; background: #fff; }
 .mama-copy h2 { font-size: clamp(78px, 12vw, 170px); }
 .mama-copy > p:not(.eyebrow) { max-width: 520px; font-size: 19px; line-height: 1.55; }
+.mama-copy .button { margin-top: 24px; }
 .mama-editorial { position: relative; min-height: 720px; }
 .mama-editorial .media-placeholder { position: absolute; right: 0; top: 0; width: 78%; height: 76%; border-radius: 38px; }
 .mama-editorial blockquote { position: absolute; z-index: 3; left: 0; bottom: 11%; width: 60%; margin: 0; padding: 30px; border-radius: 28px; color: white; background: var(--ink); font-size: clamp(24px, 3vw, 42px); font-style: italic; font-weight: 400; }

@@ -528,7 +528,6 @@ function MamaAlineSection() {
       <div className="mama-editorial">
         <MediaPlaceholder src="/images/mama-aline.jpg" label="FOTO · MAMA ALINE" />
         <blockquote>“Famílias mais leves, presentes e sábias.”</blockquote>
-        <span>FOTO · VÍDEOS · EPISÓDIOS</span>
       </div>
     </section>
   );
