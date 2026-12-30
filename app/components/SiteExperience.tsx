@@ -369,11 +369,18 @@ function NetworksSection() {
     const track = trackRef.current;
     if (!track || reduced) return;
     let frame = 0;
-    const advance = () => {
+    let lastTime = 0;
+    let position = track.scrollLeft;
+    const advance = (time: number) => {
+      const delta = lastTime ? Math.min(time - lastTime, 40) : 0;
+      lastTime = time;
       if (!dragRef.current.dragging) {
-        track.scrollLeft += 0.45;
-        const loopPoint = track.scrollWidth / 2;
-        if (loopPoint > 0 && track.scrollLeft >= loopPoint) track.scrollLeft -= loopPoint;
+        position += delta * 0.03;
+        const loopPoint = (track.scrollWidth + 14) / 2;
+        if (loopPoint > 0 && position >= loopPoint) position -= loopPoint;
+        track.scrollLeft = position;
+      } else {
+        position = track.scrollLeft;
       }
       frame = window.requestAnimationFrame(advance);
     };
