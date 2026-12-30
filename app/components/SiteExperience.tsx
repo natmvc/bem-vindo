@@ -455,7 +455,7 @@ function ProgramsSection() {
           <p className="eyebrow">Sala de oração</p>
           <h2>Uma casa<br />de <em>oração.</em></h2>
           <p>A Sala de Oração está aberta todos os dias como um ambiente de busca, adoração e relacionamento com Deus.</p>
-          <a className="text-link" href={SITE_LINKS.connect}>Ver horários da Sala de Oração <ArrowRight /></a>
+          <a className="text-link" href="/igrejas#sala-de-oracao">Ver horários da Sala de Oração <ArrowRight /></a>
         </div>
         <div className="prayer-card">
           <div className="prayer-day"><span>QUA</span><strong>08:00</strong><small>Reunião de oração</small></div>
@@ -503,7 +503,6 @@ function OnlineSection() {
         <p>Grande parte das nossas programações é transmitida ao vivo. Acompanhe cultos, mensagens e momentos especiais de onde você estiver.</p>
         <div className="button-row">
           <a className="button button-light" href={SITE_LINKS.youtube} target="_blank" rel="noreferrer"><CirclePlay /> Assistir agora</a>
-          <a className="button button-outline" href={SITE_LINKS.youtube} target="_blank" rel="noreferrer">Conhecer nosso canal <ExternalLink /></a>
         </div>
       </div>
     </section>
@@ -517,7 +516,7 @@ function MamaAlineSection() {
         <p className="eyebrow">Família · conteúdo</p>
         <h2>Mama<br /><em>Aline</em></h2>
         <p>Princípios e valores cristãos, conselhos práticos e histórias para tornar a maternidade e a paternidade mais leves e sábias.</p>
-        <a className="button button-dark" href={SITE_LINKS.mamaAline}>Conhecer o canal <ArrowRight /></a>
+        <a className="button button-dark" href={SITE_LINKS.mamaAline} target="_blank" rel="noopener noreferrer">Conhecer o canal <ArrowRight /></a>
       </div>
       <div className="mama-editorial">
         <MediaPlaceholder src="/images/mama-aline.jpg" label="FOTO · MAMA ALINE" />

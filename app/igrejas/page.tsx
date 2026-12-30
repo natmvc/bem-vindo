@@ -27,6 +27,16 @@ export default function ChurchesPage() {
         <a className="directory-main-cta" href="#unidades">Ver endereços e horários <ArrowDown size={16} /></a>
       </section>
 
+      <section className="directory-intro" id="sala-de-oracao">
+        <p className="eyebrow">Programações</p>
+        <h2>Sala de <em>oração.</em></h2>
+        <p>Confira os horários informados por cada igreja. Consulte a unidade antes de visitar.</p>
+        <div className="church-schedule">
+          <ul>{churches.flatMap(church => church.schedule.filter(item => /sala de oração/i.test(item)).map(item => <li key={church.name}><strong>{church.name}</strong> · {item}</li>))}</ul>
+        </div>
+        <a className="directory-main-cta" href="#unidades">Ver todas as igrejas <ArrowDown size={16} /></a>
+      </section>
+
       <section className="church-directory" id="unidades" aria-label="Endereços e programações das igrejas">
         {churches.map((church) => (
           <article className={`church-card${"featured" in church && church.featured ? " featured" : ""}`} key={church.name}>
