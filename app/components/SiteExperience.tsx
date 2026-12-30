@@ -535,6 +535,11 @@ function MamaAlineSection() {
 
 function DocumentarySection() {
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.playbackRate = speed;
+  }, [playing, speed]);
   return (
     <section className="documentary section-pad" id="historia">
       <div className="documentary-heading">
@@ -544,7 +549,7 @@ function DocumentarySection() {
       </div>
       <div className="documentary-player">
         {playing ? (
-          <video src={SITE_LINKS.documentary} controls autoPlay playsInline preload="none" aria-label="Documentário da Igreja Mananciais" />
+          <video ref={videoRef} src={SITE_LINKS.documentary} controls autoPlay playsInline preload="none" aria-label="Documentário da Igreja Mananciais" />
         ) : (
           <>
             <div className="documentary-cover" aria-hidden="true">
@@ -557,6 +562,12 @@ function DocumentarySection() {
           </>
         )}
       </div>
+      {playing && <div className="documentary-speed">
+        <label htmlFor="documentary-speed">Velocidade de reprodução</label>
+        <select id="documentary-speed" value={speed} onChange={event => setSpeed(Number(event.target.value))}>
+          {[0.5, 0.75, 1, 1.25, 1.5, 2].map(rate => <option key={rate} value={rate}>{String(rate).replace(".", ",")}×{rate === 1 ? " (normal)" : ""}</option>)}
+        </select>
+      </div>}
     </section>
   );
 }
