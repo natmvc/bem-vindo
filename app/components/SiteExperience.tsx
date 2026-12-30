@@ -455,7 +455,7 @@ function ProgramsSection() {
           <p className="eyebrow">Sala de oração</p>
           <h2>Uma casa<br />de <em>oração.</em></h2>
           <p>A Sala de Oração está aberta todos os dias como um ambiente de busca, adoração e relacionamento com Deus.</p>
-          <a className="text-link" href="/igrejas#sala-de-oracao">Ver horários da Sala de Oração <ArrowRight /></a>
+          <a className="text-link" href="/sala-de-oracao">Ver horários da Sala de Oração <ArrowRight /></a>
         </div>
         <div className="prayer-card">
           <div className="prayer-day"><span>QUA</span><strong>08:00</strong><small>Reunião de oração</small></div>
